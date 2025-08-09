@@ -1,0 +1,52 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>Owner View</title>
+    <style>
+        table {
+            border-collapse: collapse;
+            width: 80%;
+            margin: 20px auto;
+        }
+        th, td {
+            border: 1px solid black;
+            padding: 8px;
+            text-align: center;
+        }
+        th {
+            background-color: #f2f2f2;
+        }
+        h2 {
+            text-align: center;
+        }
+    </style>
+</head>
+<body>
+    <h2>All Registrations</h2>
+    <table id="allTable">
+        <tr>
+            <th>Name</th>
+            <th>Email</th>
+            <th>Mobile</th>
+            <th>College</th>
+        </tr>
+    </table>
+
+    <script>
+        // Retrieve data from localStorage
+        let registrations = JSON.parse(localStorage.getItem("registrations")) || [];
+
+        // Populate table rows
+        registrations.forEach(user => {
+            let row = `<tr>
+                <td>${user.name}</td>
+                <td>${user.email}</td>
+                <td>${user.mobile}</td>
+                <td>${user.college}</td>
+            </tr>`;
+            document.getElementById("allTable").innerHTML += row;
+        });
+    </script>
+</body>
+</html>
